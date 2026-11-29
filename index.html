@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Tutti i 31 raduni Villa Inferno 2027: scegli il concerto e unisciti al gruppo Telegram dedicato alla tua data.">
+  <title>RADUNI 2027 | Villa Inferno Official Fan Club</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#151515;--gold:#ffdf00;--line:#555025;--muted:#c8c8c8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:980px;margin:0 auto;padding:24px 18px 56px}
+    header{text-align:center;padding:35px 0 25px;border-bottom:3px solid var(--gold)}
+    .logo{width:98px;height:98px;border:5px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold)}
+    .logo svg{width:62px;height:62px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .brand{font-weight:850;font-size:12px;letter-spacing:.18em;color:var(--gold)}
+    h1{font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-stretch:condensed;font-size:clamp(48px,10vw,90px);line-height:1;letter-spacing:.018em;margin:12px 0;color:var(--gold)}
+    .intro{font-size:clamp(16px,2.4vw,19px);color:#eee;max-width:680px;margin:12px auto}
+    .count{display:inline-block;margin:12px auto 0;border:1px solid var(--line);border-radius:40px;padding:6px 16px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+    .controls{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+    label{display:block;color:var(--gold);font-weight:750;margin-bottom:6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+    .field{flex:2;min-width:220px}.field.month{flex:1;min-width:160px}
+    input,select{width:100%;padding:13px 15px;border:1px solid #6c672c;border-radius:10px;background:#1a1a1a;color:white;font:inherit;outline-offset:3px}
+    input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+    h2{color:var(--gold);font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-size:33px;letter-spacing:.06em;margin:28px 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .raduno{display:flex;gap:15px;align-items:flex-start;background:var(--panel);border:1px solid #3c3820;border-radius:14px;padding:16px}
+    .event-date{flex:none;width:70px;min-height:74px;border:2px solid var(--gold);border-radius:9px;display:grid;align-content:center;justify-items:center;color:var(--gold);font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-size:20px;line-height:1.15}
+    .year{font:650 11px/1.4 system-ui,sans-serif}
+    .event-content{min-width:0;flex:1}
+    h3{margin:0;font-size:19px;line-height:1.2}
+    .event-content p{margin:7px 0 13px;color:var(--muted);font-size:14px}
+    .session{display:inline-block;border:1px solid var(--gold);padding:2px 6px;border-radius:5px;color:var(--gold);font-size:12px;margin-top:3px}
+    .join{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--gold);color:#090909;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:12px;font-weight:900;letter-spacing:.015em}
+    .join:hover{background:#fff39c}
+    [hidden]{display:none!important}
+    #noResults{color:var(--muted);text-align:center;margin:40px 0}
+    footer{text-align:center;border-top:1px solid var(--line);margin-top:42px;padding-top:25px;color:var(--muted);font-size:13px}
+    footer strong{color:var(--gold)}footer a{color:var(--gold)}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px 40px}.raduno{padding:14px}.controls{margin-top:22px}.event-date{width:65px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="presentation">
+          <rect x="10" y="12" width="44" height="41" rx="8"></rect>
+          <path d="M10 26h44M20 26V13M44 26V13M16 43h32M18 53v5M46 53v5"></path>
+          <circle cx="20" cy="35" r="3"></circle><circle cx="44" cy="35" r="3"></circle>
+          <path d="M28 34l4-5 4 5-4 5z"></path>
+        </svg>
+      </div>
+      <div class="brand">VILLA INFERNO · OFFICIAL FAN CLUB</div>
+      <h1>RADUNI FAN CLUB</h1>
+      <p class="intro">Un gruppo Telegram per ogni concerto dei The Zen Circus. Scegli la tua data, incontra gli altri fan e organizza il raduno!</p>
+      <span class="count"><span id="visibleCount">31</span> GRUPPI · TOUR 2027</span>
+    </header>
+    <div class="controls">
+      <div class="field"><label for="search">Cerca città o locale</label><input id="search" type="search" placeholder="Es. Milano, Bologna, Monk…" autocomplete="off"></div>
+      <div class="field month"><label for="month">Mese</label><select id="month"><option value="">Tutti i mesi</option><option value="1">Gennaio</option><option value="2">Febbraio</option><option value="3">Marzo</option></select></div>
+    </div>
+    <main>
+      <section class="month-group" data-group="1"><h2>GENNAIO 2027</h2><div class="grid">
+
+      <article class="raduno" data-month="1" data-search="livorno the cage 14 gennaio ">
+        <div class="event-date"><span>14 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Livorno</h3>
+          <p>The Cage</p>
+          <a class="join" href="https://t.me/+TncDlFB9oFtjM2Nk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Livorno, 14 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="livorno the cage 15 gennaio ">
+        <div class="event-date"><span>15 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Livorno</h3>
+          <p>The Cage</p>
+          <a class="join" href="https://t.me/+_szFRYoRDlViN2Fk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Livorno, 15 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="livorno the cage 16 gennaio ">
+        <div class="event-date"><span>16 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Livorno</h3>
+          <p>The Cage</p>
+          <a class="join" href="https://t.me/+NF2jS9hYZP42Mzlk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Livorno, 16 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="milano santeria 21 gennaio ">
+        <div class="event-date"><span>21 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Milano</h3>
+          <p>Santeria</p>
+          <a class="join" href="https://t.me/+Dzs7MNYDZVUwYmI0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Milano, 21 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="milano santeria 22 gennaio ">
+        <div class="event-date"><span>22 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Milano</h3>
+          <p>Santeria</p>
+          <a class="join" href="https://t.me/+--enZhCLn2hkYWU0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Milano, 22 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="milano santeria 23 gennaio ">
+        <div class="event-date"><span>23 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Milano</h3>
+          <p>Santeria</p>
+          <a class="join" href="https://t.me/+nyvDkGF29uBkMDFk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Milano, 23 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="milano santeria 24 gennaio pomeridiana">
+        <div class="event-date"><span>24 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Milano</h3>
+          <p>Santeria <span class="session">Pomeridiana</span></p>
+          <a class="join" href="https://t.me/+dVyP6Z-N-FRiMzU8" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Milano, 24 gennaio 2027 pomeridiana">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="milano santeria 24 gennaio serale">
+        <div class="event-date"><span>24 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Milano</h3>
+          <p>Santeria <span class="session">Serale</span></p>
+          <a class="join" href="https://t.me/+N9X-PhsPW79iYThk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Milano, 24 gennaio 2027 serale">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="bologna locomotiv 27 gennaio ">
+        <div class="event-date"><span>27 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bologna</h3>
+          <p>Locomotiv</p>
+          <a class="join" href="https://t.me/+ok84LzuFX3QzMjJk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bologna, 27 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="bologna locomotiv 28 gennaio ">
+        <div class="event-date"><span>28 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bologna</h3>
+          <p>Locomotiv</p>
+          <a class="join" href="https://t.me/+XSLYRxnq7VtmMDk0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bologna, 28 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="bologna locomotiv 29 gennaio ">
+        <div class="event-date"><span>29 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bologna</h3>
+          <p>Locomotiv</p>
+          <a class="join" href="https://t.me/+TWAfF5foOdg5ZTM0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bologna, 29 gennaio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="bologna locomotiv 30 gennaio pomeridiana">
+        <div class="event-date"><span>30 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bologna</h3>
+          <p>Locomotiv <span class="session">Pomeridiana</span></p>
+          <a class="join" href="https://t.me/+uYNMR43uqG84YTI0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bologna, 30 gennaio 2027 pomeridiana">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="1" data-search="bologna locomotiv 30 gennaio serale">
+        <div class="event-date"><span>30 GEN</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bologna</h3>
+          <p>Locomotiv <span class="session">Serale</span></p>
+          <a class="join" href="https://t.me/+Gic7AdEMWlFmMDhk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bologna, 30 gennaio 2027 serale">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      </div></section>
+      <section class="month-group" data-group="2"><h2>FEBBRAIO 2027</h2><div class="grid">
+      <article class="raduno" data-month="2" data-search="roma monk 1 febbraio ">
+        <div class="event-date"><span>01 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Roma</h3>
+          <p>Monk</p>
+          <a class="join" href="https://t.me/+Jv93ixTRSvQxZDc0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Roma, 1 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="roma monk 2 febbraio ">
+        <div class="event-date"><span>02 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Roma</h3>
+          <p>Monk</p>
+          <a class="join" href="https://t.me/+_zSyv5_iY61lOTZk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Roma, 2 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="roma monk 3 febbraio ">
+        <div class="event-date"><span>03 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Roma</h3>
+          <p>Monk</p>
+          <a class="join" href="https://t.me/+bOiK8owsDrhlYjU0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Roma, 3 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="roma monk 4 febbraio ">
+        <div class="event-date"><span>04 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Roma</h3>
+          <p>Monk</p>
+          <a class="join" href="https://t.me/+5bBNcFy49ZFlYTRk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Roma, 4 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="perugia urban 5 febbraio ">
+        <div class="event-date"><span>05 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Perugia</h3>
+          <p>Urban</p>
+          <a class="join" href="https://t.me/+c2NsB76iE-Q2NjI8" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Perugia, 5 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="caserta lizard 6 febbraio ">
+        <div class="event-date"><span>06 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Caserta</h3>
+          <p>Lizard</p>
+          <a class="join" href="https://t.me/+PKEPjkxl5c84ZTI8" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Caserta, 6 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="torino hiroshima 11 febbraio ">
+        <div class="event-date"><span>11 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Torino</h3>
+          <p>Hiroshima</p>
+          <a class="join" href="https://t.me/+miYZduVOqPgxYzBk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Torino, 11 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="torino hiroshima 12 febbraio ">
+        <div class="event-date"><span>12 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Torino</h3>
+          <p>Hiroshima</p>
+          <a class="join" href="https://t.me/+vPGMIqDrBcNjZjA0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Torino, 12 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="padova pedro 26 febbraio ">
+        <div class="event-date"><span>26 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Padova</h3>
+          <p>Pedro</p>
+          <a class="join" href="https://t.me/+nun40W1AF7ZkZjdk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Padova, 26 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="2" data-search="trieste teatro miela 27 febbraio ">
+        <div class="event-date"><span>27 FEB</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Trieste</h3>
+          <p>Teatro Miela</p>
+          <a class="join" href="https://t.me/+caivYorqbMQ1Mjdk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Trieste, 27 febbraio 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      </div></section>
+      <section class="month-group" data-group="3"><h2>MARZO 2027</h2><div class="grid">
+      <article class="raduno" data-month="3" data-search="quartucciu (ca) cuevarock 6 marzo ">
+        <div class="event-date"><span>06 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Quartucciu (CA)</h3>
+          <p>Cuevarock</p>
+          <a class="join" href="https://t.me/+RZh2XGIYs5U5NDA0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Quartucciu (CA), 6 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="palermo candelai 11 marzo ">
+        <div class="event-date"><span>11 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Palermo</h3>
+          <p>Candelai</p>
+          <a class="join" href="https://t.me/+jOUAOAcnhEE2ZjU0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Palermo, 11 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="palermo candelai 12 marzo ">
+        <div class="event-date"><span>12 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Palermo</h3>
+          <p>Candelai</p>
+          <a class="join" href="https://t.me/+hjbf4srcPuExOTA8" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Palermo, 12 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="messina retronouveau 13 marzo ">
+        <div class="event-date"><span>13 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Messina</h3>
+          <p>Retronouveau</p>
+          <a class="join" href="https://t.me/+d82iCvGHs11lZjk0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Messina, 13 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="bari / conversano (ba) casa delle arti 19 marzo ">
+        <div class="event-date"><span>19 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bari / Conversano (BA)</h3>
+          <p>Casa Delle Arti</p>
+          <a class="join" href="https://t.me/+aknrFPLYPhA1YWVk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bari / Conversano (BA), 19 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="bari / conversano (ba) casa delle arti 20 marzo ">
+        <div class="event-date"><span>20 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bari / Conversano (BA)</h3>
+          <p>Casa Delle Arti</p>
+          <a class="join" href="https://t.me/+W_bKPp9FnxRiMDg0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bari / Conversano (BA), 20 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="bergamo / ranica (bg) druso 26 marzo ">
+        <div class="event-date"><span>26 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bergamo / Ranica (BG)</h3>
+          <p>Druso</p>
+          <a class="join" href="https://t.me/+3gmPfSvVStpkNjVk" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bergamo / Ranica (BG), 26 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="raduno" data-month="3" data-search="bergamo / ranica (bg) druso 27 marzo ">
+        <div class="event-date"><span>27 MAR</span><span class="year">2027</span></div>
+        <div class="event-content">
+          <h3>Bergamo / Ranica (BG)</h3>
+          <p>Druso</p>
+          <a class="join" href="https://t.me/+SQNdt7ZFllMxYzI0" target="_blank" rel="noopener noreferrer" aria-label="Entra nel gruppo Telegram per Bergamo / Ranica (BG), 27 marzo 2027">ENTRA NEL GRUPPO <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      </div></section>
+      <p id="noResults" hidden>Nessun raduno trovato. Prova un'altra città o un altro mese.</p>
+    </main>
+    <footer><strong>VILLA INFERNO · THE ZEN CIRCUS OFFICIAL FAN CLUB</strong><br>
+      I gruppi servono per incontrarsi e organizzarsi: nessuna vendita o transazione di biglietti.<br>
+      Aggiornato il 29 novembre 2026 ·
+      <a href="https://www.instagram.com/villainferno_officialfanclub/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const search = document.getElementById('search');
+      const month = document.getElementById('month');
+      const all = [...document.querySelectorAll('.raduno')];
+      const groups = [...document.querySelectorAll('.month-group')];
+      const counter = document.getElementById('visibleCount');
+      const noResults = document.getElementById('noResults');
+      const normalize = s => s.toLocaleLowerCase('it-IT').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      function filter() {
+        const q = normalize(search.value.trim()), m = month.value;
+        let count = 0;
+        all.forEach(card => {
+          const yes = (!m || card.dataset.month === m) && (!q || normalize(card.dataset.search).includes(q));
+          card.hidden = !yes;
+          if (yes) count++;
+        });
+        groups.forEach(g => g.hidden = ![...g.querySelectorAll('.raduno')].some(card => !card.hidden));
+        counter.textContent = count;
+        noResults.hidden = count !== 0;
+      }
+      search.addEventListener('input', filter);
+      month.addEventListener('change', filter);
+    })();
+  </script>
+</body>
+</html>
